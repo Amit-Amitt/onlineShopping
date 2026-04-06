@@ -5,33 +5,17 @@ const AuthContext = createContext(null);
 const AUTH_STORAGE_KEY = 'microflip-auth';
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState('');
-  const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
+  const [token, setToken] = useState(() => {
     const storedAuth = localStorage.getItem(AUTH_STORAGE_KEY);
-
-    if (!storedAuth) {
-      setIsLoading(false);
-      return;
-    }
-
-    try {
-      const parsedAuth = JSON.parse(storedAuth);
-      if (parsedAuth?.token) {
-        setToken(parsedAuth.token);
-      }
-      if (parsedAuth?.user) {
-        setUser(parsedAuth.user);
-      }
-    } catch (error) {
-      console.error('Failed to parse auth state:', error);
-      localStorage.removeItem(AUTH_STORAGE_KEY);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    if (!storedAuth) return '';
+    try { return JSON.parse(storedAuth)?.token || ''; } catch { return ''; }
+  });
+  const [user, setUser] = useState(() => {
+    const storedAuth = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!storedAuth) return null;
+    try { return JSON.parse(storedAuth)?.user || null; } catch { return null; }
+  });
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (!token) {
@@ -62,7 +46,7 @@ export function AuthProvider({ children }) {
         }
       } catch (error) {
         console.error('Failed to restore session:', error);
-        if (isMounted) {
+        if (isMounted && error.message?.includes('401')) {
           setToken('');
           setUser(null);
         }

@@ -15,11 +15,7 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(
-  cors({
-    origin: true,
-  }),
-);
+app.use(cors());
 app.use(express.json());
 
 app.get('/api/health', (_request, response) => {

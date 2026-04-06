@@ -4,19 +4,17 @@ const CartContext = createContext(null);
 const CART_STORAGE_KEY = 'microflip-cart';
 
 export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState([]);
-
-  useEffect(() => {
+  const [cartItems, setCartItems] = useState(() => {
     const savedCart = localStorage.getItem(CART_STORAGE_KEY);
-
     if (savedCart) {
       try {
-        setCartItems(JSON.parse(savedCart));
+        return JSON.parse(savedCart);
       } catch (error) {
         console.error('Failed to parse cart data:', error);
       }
     }
-  }, []);
+    return [];
+  });
 
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));

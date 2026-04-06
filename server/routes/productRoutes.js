@@ -82,4 +82,34 @@ router.delete('/:productId', protect, requireAdmin, async (request, response) =>
   }
 });
 
+router.patch('/:productId', protect, requireAdmin, async (request, response) => {
+  try {
+    const { name, category, price, rating, stock, image, description } = request.body;
+
+    const product = await Product.findById(request.params.productId);
+
+    if (!product) {
+      return response.status(404).json({ message: 'Product not found.' });
+    }
+
+    if (name) product.name = name.trim();
+    if (category) product.category = category.trim();
+    if (price !== undefined) product.price = Number(price);
+    if (rating !== undefined) product.rating = Number(rating);
+    if (stock !== undefined) product.stock = Number(stock);
+    if (image) product.image = image.trim();
+    if (description) product.description = description.trim();
+
+    await product.save();
+
+    return response.json({
+      message: 'Product updated successfully.',
+      product: formatProduct(product),
+    });
+  } catch (error) {
+    console.error('Updating product failed:', error);
+    return response.status(500).json({ message: 'Unable to update product right now.' });
+  }
+});
+
 export default router;

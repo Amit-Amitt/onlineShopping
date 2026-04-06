@@ -36,46 +36,63 @@ function LoginPage() {
   };
 
   return (
-    <section className="auth-section">
-      <form className="card auth-card" onSubmit={handleSubmit}>
-        <span className="eyebrow">Welcome Back</span>
-        <h1>Login</h1>
-        <p>Sign in with your account to keep your shopping session connected.</p>
+    <div className="auth-container">
+      <div className="auth-card">
+        <div className="auth-left">
+          <div>
+            <h2>Login</h2>
+            <p>Get access to your Orders, Wishlist and Recommendations</p>
+          </div>
+          <img 
+            src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" 
+            alt="login icon" 
+            style={{ width: '100%', marginBottom: '40px' }}
+          />
+        </div>
+        
+        <div className="auth-right">
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+            {error && <div className="form-message">{error}</div>}
 
-        {error ? <p className="form-message form-message--error">{error}</p> : null}
+            <div className="auth-input-group">
+              <label>Enter Email/Mobile number</label>
+              <input
+                name="email"
+                type="email"
+                className="auth-input"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-        <label htmlFor="login-email">Email Address</label>
-        <input
-          id="login-email"
-          name="email"
-          type="email"
-          placeholder="you@example.com"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+            <div className="auth-input-group">
+              <label>Enter Password</label>
+              <input
+                name="password"
+                type="password"
+                className="auth-input"
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-        <label htmlFor="login-password">Password</label>
-        <input
-          id="login-password"
-          name="password"
-          type="password"
-          placeholder="Enter your password"
-          value={formData.password}
-          onChange={handleChange}
-          minLength="6"
-          required
-        />
+            <p style={{ fontSize: '12px', color: 'var(--fk-text-light)', marginBottom: '20px' }}>
+              By continuing, you agree to Flipkart&apos;s Terms of Use and Privacy Policy.
+            </p>
 
-        <button type="submit" className="button button--full">
-          {isSubmitting ? 'Signing In...' : 'Sign In'}
-        </button>
+            <button type="submit" className="btn-orange" disabled={isSubmitting}>
+              {isSubmitting ? 'Logging in...' : 'Login'}
+            </button>
 
-        <p className="auth-card__footer">
-          New here? <Link to="/signup">Create an account</Link>
-        </p>
-      </form>
-    </section>
+            <div className="auth-switch">
+              <Link to="/signup">New to Flipkart? Create an account</Link>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -20,20 +20,18 @@ const DARK_MODE_KEY = 'microflip-dark-mode';
 
 function App() {
   const auth = useAuth();
-  const { addProduct, error: productsError, isLoading: isProductsLoading, products, removeProduct } =
+  const { addProduct, error: productsError, isLoading: isProductsLoading, products, removeProduct, updateProduct } =
     useProducts();
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const storedTheme = localStorage.getItem(DARK_MODE_KEY);
+    if (storedTheme) {
+      return storedTheme === 'true';
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
   const [isBooting, setIsBooting] = useState(true);
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem(DARK_MODE_KEY);
-
-    if (storedTheme) {
-      setIsDarkMode(storedTheme === 'true');
-    } else {
-      setIsDarkMode(window.matchMedia('(prefers-color-scheme: dark)').matches);
-    }
-
     const timer = window.setTimeout(() => setIsBooting(false), 700);
     return () => window.clearTimeout(timer);
   }, []);
@@ -76,6 +74,7 @@ function App() {
               auth={auth}
               onAddProduct={addProduct}
               onDeleteProduct={removeProduct}
+              onUpdateProduct={updateProduct}
               products={products}
               productsError={productsError}
             />

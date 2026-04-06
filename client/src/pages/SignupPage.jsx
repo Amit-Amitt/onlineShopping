@@ -36,57 +36,76 @@ function SignupPage() {
   };
 
   return (
-    <section className="auth-section">
-      <form className="card auth-card" onSubmit={handleSubmit}>
-        <span className="eyebrow">Create Account</span>
-        <h1>Signup</h1>
-        <p>Create an account backed by MongoDB and start using protected sessions.</p>
+    <div className="auth-container">
+      <div className="auth-card">
+        <div className="auth-left">
+          <div>
+            <h2>Looks like you&apos;re new here!</h2>
+            <p>Sign up with your mobile number to get started</p>
+          </div>
+          <img 
+            src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" 
+            alt="signup icon" 
+            style={{ width: '100%', marginBottom: '40px' }}
+          />
+        </div>
+        
+        <div className="auth-right">
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+            {error && <div className="form-message">{error}</div>}
 
-        {error ? <p className="form-message form-message--error">{error}</p> : null}
+            <div className="auth-input-group">
+              <label>Enter Full Name</label>
+              <input
+                name="name"
+                type="text"
+                className="auth-input"
+                value={formData.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-        <label htmlFor="signup-name">Full Name</label>
-        <input
-          id="signup-name"
-          name="name"
-          type="text"
-          placeholder="Your full name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
+            <div className="auth-input-group">
+              <label>Enter Email</label>
+              <input
+                name="email"
+                type="email"
+                className="auth-input"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-        <label htmlFor="signup-email">Email Address</label>
-        <input
-          id="signup-email"
-          name="email"
-          type="email"
-          placeholder="you@example.com"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+            <div className="auth-input-group">
+              <label>Set Password</label>
+              <input
+                name="password"
+                type="password"
+                className="auth-input"
+                value={formData.password}
+                onChange={handleChange}
+                minLength="6"
+                required
+              />
+            </div>
 
-        <label htmlFor="signup-password">Password</label>
-        <input
-          id="signup-password"
-          name="password"
-          type="password"
-          placeholder="Choose a password"
-          value={formData.password}
-          onChange={handleChange}
-          minLength="6"
-          required
-        />
+            <p style={{ fontSize: '12px', color: 'var(--fk-text-light)', marginBottom: '20px' }}>
+              By continuing, you agree to Flipkart&apos;s Terms of Use and Privacy Policy.
+            </p>
 
-        <button type="submit" className="button button--full">
-          {isSubmitting ? 'Creating Account...' : 'Create Account'}
-        </button>
+            <button type="submit" className="btn-orange" disabled={isSubmitting}>
+              {isSubmitting ? 'Creating Account...' : 'CONTINUE'}
+            </button>
 
-        <p className="auth-card__footer">
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-      </form>
-    </section>
+            <div className="auth-switch">
+              <Link to="/login">Existing User? Log in</Link>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 }
 

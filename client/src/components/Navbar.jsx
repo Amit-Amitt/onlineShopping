@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Search, ShoppingCart, User } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
-function Navbar({ auth, products, isDarkMode, onToggleDarkMode }) {
+function Navbar({ auth }) {
   const [query, setQuery] = useState('');
   const { cartCount } = useCart();
   const navigate = useNavigate();
@@ -10,18 +11,8 @@ function Navbar({ auth, products, isDarkMode, onToggleDarkMode }) {
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
-
-    const normalizedQuery = query.trim().toLowerCase();
-    const matchedProduct = products.find((product) =>
-      product.name.toLowerCase().includes(normalizedQuery),
-    );
-
-    if (normalizedQuery && matchedProduct) {
-      navigate(`/products?search=${encodeURIComponent(query)}`);
-      return;
-    }
-
-    navigate(`/products${normalizedQuery ? `?search=${encodeURIComponent(query)}` : ''}`);
+    const normalizedQuery = query.trim();
+    navigate(`/products${normalizedQuery ? `?search=${encodeURIComponent(normalizedQuery)}` : ''}`);
   };
 
   const handleLogout = () => {
@@ -31,56 +22,63 @@ function Navbar({ auth, products, isDarkMode, onToggleDarkMode }) {
 
   return (
     <header className="navbar">
-      <div className="navbar__inner container">
+      <div className="navbar__inner main-container">
         <Link className="navbar__brand" to="/">
-          <span className="navbar__logo">M</span>
-          <div>
-            <strong>RAVISHOP</strong>
-            <span>Shop smart, live modern</span>
-          </div>
+          <h2>RAVISHOP</h2>
+          <div className="explore">Explore <span>Plus</span></div>
         </Link>
 
         <form className="navbar__search" onSubmit={handleSearchSubmit}>
           <input
-            type="search"
+            type="text"
             placeholder="Search for products, brands and more"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="Search products"
           />
-          <button type="submit">Search</button>
+          <button type="submit" aria-label="Search">
+            <Search size={20} />
+          </button>
         </form>
 
         <nav className="navbar__actions">
-          <NavLink to="/products">Products</NavLink>
-          <NavLink to="/about">About</NavLink>
-          {isAdmin ? <NavLink to="/admin">Admin</NavLink> : null}
-          <NavLink className="cart-pill" to="/cart">
-            Cart <span>{cartCount}</span>
-          </NavLink>
           {isAuthenticated ? (
-            <>
-              <span className="navbar__user">Hi, {user?.name?.split(' ')[0] || 'User'}</span>
-              <button type="button" className="button button--ghost" onClick={handleLogout}>
-                Logout
-              </button>
-            </>
+            <div className="nav-link">
+              <User size={20} />
+              <span>{user?.name?.split(' ')[0] || 'User'}</span>
+            </div>
           ) : (
-            <>
-              <NavLink to="/signup">Signup</NavLink>
-              <NavLink className="button button--ghost" to="/login">
-                Login
-              </NavLink>
-            </>
+            <Link className="btn-login" to="/login">Login</Link>
           )}
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={onToggleDarkMode}
-            aria-label="Toggle dark mode"
-          >
-            {isDarkMode ? 'Light' : 'Dark'}
-          </button>
+
+          {isAdmin && (
+            <NavLink to="/admin" className="nav-link">Admin</NavLink>
+          )}
+
+          <NavLink className="nav-link" to="/cart">
+            <div style={{ position: 'relative' }}>
+              <ShoppingCart size={20} />
+              {cartCount > 0 && (
+                <span style={{
+                  position: 'absolute',
+                  top: '-8px',
+                  right: '-10px',
+                  background: '#ff0000',
+                  color: '#fff',
+                  fontSize: '10px',
+                  padding: '2px 5px',
+                  borderRadius: '50%',
+                  fontWeight: '700'
+                }}>
+                  {cartCount}
+                </span>
+              )}
+            </div>
+            <span>Cart</span>
+          </NavLink>
+
+          {isAuthenticated && (
+            <span className="nav-link" style={{cursor: 'pointer'}} onClick={handleLogout}>Logout</span>
+          )}
         </nav>
       </div>
     </header>

@@ -5,12 +5,7 @@ import Navbar from './Navbar';
 function Layout({ products, isDarkMode, onToggleDarkMode, auth }) {
   return (
     <div className="app-shell">
-      <Navbar
-        auth={auth}
-        products={products}
-        isDarkMode={isDarkMode}
-        onToggleDarkMode={onToggleDarkMode}
-      />
+      <Navbar auth={auth} />
       <main className="page-shell">
         <Outlet />
       </main>

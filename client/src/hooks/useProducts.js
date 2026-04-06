@@ -50,11 +50,18 @@ export function useProducts() {
     setProducts((current) => current.filter((product) => product.id !== productId));
   };
 
+  const updateProduct = (updatedProduct) => {
+    setProducts((current) =>
+      current.map((product) => (product.id === updatedProduct.id ? updatedProduct : product)),
+    );
+  };
+
   return {
     addProduct,
     error,
     isLoading,
     products,
     removeProduct,
+    updateProduct,
   };
 }
